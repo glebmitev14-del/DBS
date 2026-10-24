@@ -1,0 +1,86 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\DB\\DBS\\K\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-1111-4444-8888-111122223333}|DBKomarov\\DBKomarov.csproj|c:\\db\\dbs\\k\\dbkomarov\\windows\\updatewindows.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-1111-4444-8888-111122223333}|DBKomarov\\DBKomarov.csproj|solutionrelative:dbkomarov\\windows\\updatewindows.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-1111-4444-8888-111122223333}|DBKomarov\\DBKomarov.csproj|c:\\db\\dbs\\k\\dbkomarov\\windows\\updatewindows.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-1111-4444-8888-111122223333}|DBKomarov\\DBKomarov.csproj|solutionrelative:dbkomarov\\windows\\updatewindows.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-1111-4444-8888-111122223333}|DBKomarov\\DBKomarov.csproj|c:\\db\\dbs\\k\\dbkomarov\\class\\appdbcontex.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-1111-4444-8888-111122223333}|DBKomarov\\DBKomarov.csproj|solutionrelative:dbkomarov\\class\\appdbcontex.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-1111-4444-8888-111122223333}|DBKomarov\\DBKomarov.csproj|c:\\db\\dbs\\k\\dbkomarov\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-1111-4444-8888-111122223333}|DBKomarov\\DBKomarov.csproj|solutionrelative:dbkomarov\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UpdateWindows.xaml.cs",
+              "DocumentMoniker": "C:\\DB\\DBS\\K\\DBKomarov\\Windows\\UpdateWindows.xaml.cs",
+              "RelativeDocumentMoniker": "DBKomarov\\Windows\\UpdateWindows.xaml.cs",
+              "ToolTip": "C:\\DB\\DBS\\K\\DBKomarov\\Windows\\UpdateWindows.xaml.cs",
+              "RelativeToolTip": "DBKomarov\\Windows\\UpdateWindows.xaml.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-24T19:42:42.613Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UpdateWindows.xaml",
+              "DocumentMoniker": "C:\\DB\\DBS\\K\\DBKomarov\\Windows\\UpdateWindows.xaml",
+              "RelativeDocumentMoniker": "DBKomarov\\Windows\\UpdateWindows.xaml",
+              "ToolTip": "C:\\DB\\DBS\\K\\DBKomarov\\Windows\\UpdateWindows.xaml",
+              "RelativeToolTip": "DBKomarov\\Windows\\UpdateWindows.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-10-24T19:42:39.539Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AppDBContex.cs",
+              "DocumentMoniker": "C:\\DB\\DBS\\K\\DBKomarov\\Class\\AppDBContex.cs",
+              "RelativeDocumentMoniker": "DBKomarov\\Class\\AppDBContex.cs",
+              "ToolTip": "C:\\DB\\DBS\\K\\DBKomarov\\Class\\AppDBContex.cs",
+              "RelativeToolTip": "DBKomarov\\Class\\AppDBContex.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAswC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-24T19:41:54.942Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\DB\\DBS\\K\\DBKomarov\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "DBKomarov\\MainWindow.xaml",
+              "ToolTip": "C:\\DB\\DBS\\K\\DBKomarov\\MainWindow.xaml",
+              "RelativeToolTip": "DBKomarov\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-10-24T19:12:25.319Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

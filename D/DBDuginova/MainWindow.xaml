@@ -1,0 +1,98 @@
+<Window x:Class="DBDuginova.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DBDuginova"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="40*"/>
+            <ColumnDefinition Width="60*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60*"/>
+            <RowDefinition Height="40*"/>
+        </Grid.RowDefinitions>
+
+        <ListView Grid.Column="1" Grid.Row="0" Name="LibrariesListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="5">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="LibraryID" DisplayMemberBinding="{Binding LibraryID}"/>
+                    <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Address" DisplayMemberBinding="{Binding Address}"/>
+                    <GridViewColumn Header="City" DisplayMemberBinding="{Binding City}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView Grid.Column="1" Grid.Row="0" Name="LibraryFundsListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="5" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="FundID" DisplayMemberBinding="{Binding FundID}"/>
+                    <GridViewColumn Header="FundName" DisplayMemberBinding="{Binding FundName}"/>
+                    <GridViewColumn Header="LibraryID" DisplayMemberBinding="{Binding LibraryID}"/>
+                    <GridViewColumn Header="BooksCount" DisplayMemberBinding="{Binding BooksCount}"/>
+                    <GridViewColumn Header="MagazinesCount" DisplayMemberBinding="{Binding MagazinesCount}"/>
+                    <GridViewColumn Header="NewspapersCount" DisplayMemberBinding="{Binding NewspapersCount}"/>
+                    <GridViewColumn Header="CollectionsCount" DisplayMemberBinding="{Binding CollectionsCount}"/>
+                    <GridViewColumn Header="DissertationsCount" DisplayMemberBinding="{Binding DissertationsCount}"/>
+                    <GridViewColumn Header="AbstractsCount" DisplayMemberBinding="{Binding AbstractsCount}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView Grid.Column="1" Grid.Row="0" Name="LiteratureTypesListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="5" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="LiteratureTypeID" DisplayMemberBinding="{Binding LiteratureTypeID}"/>
+                    <GridViewColumn Header="TypeName" DisplayMemberBinding="{Binding TypeName}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView Grid.Column="1" Grid.Row="0" Name="EmployeesListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="5" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="EmployeeID" DisplayMemberBinding="{Binding EmployeeID}"/>
+                    <GridViewColumn Header="LastName" DisplayMemberBinding="{Binding LastName}"/>
+                    <GridViewColumn Header="LibraryID" DisplayMemberBinding="{Binding LibraryID}"/>
+                    <GridViewColumn Header="Position" DisplayMemberBinding="{Binding Position}"/>
+                    <GridViewColumn Header="BirthYear" DisplayMemberBinding="{Binding BirthYear}"/>
+                    <GridViewColumn Header="HireYear" DisplayMemberBinding="{Binding HireYear}"/>
+                    <GridViewColumn Header="Education" DisplayMemberBinding="{Binding Education}"/>
+                    <GridViewColumn Header="Salary" DisplayMemberBinding="{Binding Salary}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView Grid.Column="1" Grid.Row="0" Name="FundReplenishmentsListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="5" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="ReplenishmentID" DisplayMemberBinding="{Binding ReplenishmentID}"/>
+                    <GridViewColumn Header="FundID" DisplayMemberBinding="{Binding FundID}"/>
+                    <GridViewColumn Header="EmployeeID" DisplayMemberBinding="{Binding EmployeeID}"/>
+                    <GridViewColumn Header="ReplenishmentDate" DisplayMemberBinding="{Binding ReplenishmentDate}"/>
+                    <GridViewColumn Header="SourceTitle" DisplayMemberBinding="{Binding SourceTitle}"/>
+                    <GridViewColumn Header="LiteratureTypeID" DisplayMemberBinding="{Binding LiteratureTypeID}"/>
+                    <GridViewColumn Header="Publisher" DisplayMemberBinding="{Binding Publisher}"/>
+                    <GridViewColumn Header="PublishDate" DisplayMemberBinding="{Binding PublishDate}"/>
+                    <GridViewColumn Header="CopiesCount" DisplayMemberBinding="{Binding CopiesCount}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <StackPanel Grid.Column="0" Grid.Row="0" Margin="15,15,0,0">
+            <CheckBox Name="CheckBoxLibraries" Margin="0,8" Content="Libraries" Click="CheckBox_Libraries"></CheckBox>
+            <CheckBox Name="CheckBoxLibraryFunds" Margin="0,8" Content="LibraryFunds" Click="CheckBox_LibraryFunds"></CheckBox>
+            <CheckBox Name="CheckBoxLiteratureTypes" Margin="0,8" Content="LiteratureTypes" Click="CheckBox_LiteratureTypes"></CheckBox>
+            <CheckBox Name="CheckBoxEmployees" Margin="0,8" Content="Employees" Click="CheckBox_Employees"></CheckBox>
+            <CheckBox Name="CheckBoxFundReplenishments" Margin="0,8" Content="FundReplenishments" Click="CheckBox_FundReplenishments"></CheckBox>
+        </StackPanel>
+        <Button Grid.Column="0" Grid.Row="1" Content="Показать данные" HorizontalAlignment="Center" Margin="0,30,0,0" VerticalAlignment="Top" Width="150" Height="45" Click="ShowDataDB"/>
+
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,30,0,0">
+            <Button Content="Добавить" Width="110" Margin="10,0" Height="45" Click="AddOpenWindows"/>
+            <Button Content="Удалить" Width="110" Margin="10,0" Height="45" Click="DeleteOpenWindows"/>
+            <Button Content="Обновить" Width="110" Margin="10,0" Height="45" Click="UpdateOpenWindows"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

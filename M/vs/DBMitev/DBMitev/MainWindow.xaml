@@ -1,0 +1,101 @@
+﻿<Window x:Class="DBMitev.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DBMitev"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="50*"/>
+            <ColumnDefinition Width="50*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50*"/>
+            <RowDefinition Height="50*"/>
+        </Grid.RowDefinitions>
+
+        <ListView Name="LibrariesListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="LibraryID" DisplayMemberBinding="{Binding LibraryID}"/>
+                    <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Address" DisplayMemberBinding="{Binding Address}"/>
+                    <GridViewColumn Header="City" DisplayMemberBinding="{Binding City}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView Name="LiteratureListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="LiteratureID" DisplayMemberBinding="{Binding LiteratureID}"/>
+                    <GridViewColumn Header="Title" DisplayMemberBinding="{Binding Title}"/>
+                    <GridViewColumn Header="Category" DisplayMemberBinding="{Binding Category}"/>
+                    <GridViewColumn Header="Authors" DisplayMemberBinding="{Binding Authors}"/>
+                    <GridViewColumn Header="Publisher" DisplayMemberBinding="{Binding Publisher}"/>
+                    <GridViewColumn Header="PublicationYear" DisplayMemberBinding="{Binding PublicationYear}"/>
+                    <GridViewColumn Header="PageCount" DisplayMemberBinding="{Binding PageCount}"/>
+                    <GridViewColumn Header="ReadingHallID" DisplayMemberBinding="{Binding ReadingHallID}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView Name="LiteratureIssuancesListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="IssuanceID" DisplayMemberBinding="{Binding IssuanceID}"/>
+                    <GridViewColumn Header="ReaderID" DisplayMemberBinding="{Binding ReaderID}"/>
+                    <GridViewColumn Header="LiteratureID" DisplayMemberBinding="{Binding LiteratureID}"/>
+                    <GridViewColumn Header="IssueDate" DisplayMemberBinding="{Binding IssueDate}"/>
+                    <GridViewColumn Header="IssuePeriod" DisplayMemberBinding="{Binding IssuePeriod}"/>
+                    <GridViewColumn Header="IssuanceType" DisplayMemberBinding="{Binding IssuanceType}"/>
+                    <GridViewColumn Header="HasDeposit" DisplayMemberBinding="{Binding HasDeposit}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView Name="ReadersListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="ReaderID" DisplayMemberBinding="{Binding ReaderID}"/>
+                    <GridViewColumn Header="LastName" DisplayMemberBinding="{Binding LastName}"/>
+                    <GridViewColumn Header="FirstName" DisplayMemberBinding="{Binding FirstName}"/>
+                    <GridViewColumn Header="Patronymic" DisplayMemberBinding="{Binding Patronymic}"/>
+                    <GridViewColumn Header="Category" DisplayMemberBinding="{Binding Category}"/>
+                    <GridViewColumn Header="WorkplaceOrStudy" DisplayMemberBinding="{Binding WorkplaceOrStudy}"/>
+                    <GridViewColumn Header="Age" DisplayMemberBinding="{Binding Age}"/>
+                    <GridViewColumn Header="RegistrationDate" DisplayMemberBinding="{Binding RegistrationDate}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView Name="ReadingHallsListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="ReadingHallID" DisplayMemberBinding="{Binding ReadingHallID}"/>
+                    <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="LibraryID" DisplayMemberBinding="{Binding LibraryID}"/>
+                    <GridViewColumn Header="LiteratureUnitsCount" DisplayMemberBinding="{Binding LiteratureUnitsCount}"/>
+                    <GridViewColumn Header="SeatsCount" DisplayMemberBinding="{Binding SeatsCount}"/>
+                    <GridViewColumn Header="WorkingHours" DisplayMemberBinding="{Binding WorkingHours}"/>
+                    <GridViewColumn Header="Floor" DisplayMemberBinding="{Binding Floor}"/>
+                    <GridViewColumn Header="EmployeesCount" DisplayMemberBinding="{Binding EmployeesCount}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <Button Grid.Column="1" Content="Показать данные" HorizontalAlignment="Left" Margin="250,10,0,0" VerticalAlignment="Top" Height="50" Click="ShowDataDB"/>
+        <StackPanel Grid.Column="1" Margin="0,0,200,0">
+            <CheckBox Name="CheckBoxLibraries" Margin="0,10" Content="Libraries" Click="CheckBox_Libraries"></CheckBox>
+            <CheckBox Name="CheckBoxLiterature" Margin="0,10" Content="Literature" Click="CheckBox_Literature"></CheckBox>
+            <CheckBox Name="CheckBoxLiteratureIssuances" Margin="0,10" Content="LiteratureIssuances" Click="CheckBox_LiteratureIssuances"></CheckBox>
+            <CheckBox Name="CheckBoxReaders" Margin="0,10" Content="Readers" Click="CheckBox_Readers"></CheckBox>
+            <CheckBox Name="CheckBoxReadingHalls" Margin="0,10" Content="ReadingHalls" Click="CheckBox_ReadingHalls"></CheckBox>
+        </StackPanel>
+        <StackPanel Grid.Row="1">
+            <Button Content="Добавить" Margin="100,10" Height="50" Click="AddOpenWindows"/>
+            <Button Content="Удалить" Margin="100,10" Height="50" Click="DeleteOpenWindows"/>
+            <Button Content="Обновить" Margin="100,10" Height="50" Click="UpdateOpenWindows"/>
+
+
+        </StackPanel>
+
+    </Grid>
+</Window>

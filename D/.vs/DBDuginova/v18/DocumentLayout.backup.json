@@ -1,0 +1,87 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\DB\\DBS\\D\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B2C3D4E5-2222-4444-8888-222233334444}|DBDuginova\\DBDuginova.csproj|c:\\db\\dbs\\d\\dbduginova\\class\\appdbcontex.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2C3D4E5-2222-4444-8888-222233334444}|DBDuginova\\DBDuginova.csproj|solutionrelative:dbduginova\\class\\appdbcontex.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2C3D4E5-2222-4444-8888-222233334444}|DBDuginova\\DBDuginova.csproj|c:\\db\\dbs\\d\\dbduginova\\windows\\updatewindows.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2C3D4E5-2222-4444-8888-222233334444}|DBDuginova\\DBDuginova.csproj|solutionrelative:dbduginova\\windows\\updatewindows.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2C3D4E5-2222-4444-8888-222233334444}|DBDuginova\\DBDuginova.csproj|c:\\db\\dbs\\d\\dbduginova\\json\\configdb.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B2C3D4E5-2222-4444-8888-222233334444}|DBDuginova\\DBDuginova.csproj|solutionrelative:dbduginova\\json\\configdb.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2C3D4E5-2222-4444-8888-222233334444}|DBDuginova\\DBDuginova.csproj|c:\\db\\dbs\\d\\dbduginova\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B2C3D4E5-2222-4444-8888-222233334444}|DBDuginova\\DBDuginova.csproj|solutionrelative:dbduginova\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AppDBContex.cs",
+              "DocumentMoniker": "C:\\DB\\DBS\\D\\DBDuginova\\Class\\AppDBContex.cs",
+              "RelativeDocumentMoniker": "DBDuginova\\Class\\AppDBContex.cs",
+              "ToolTip": "C:\\DB\\DBS\\D\\DBDuginova\\Class\\AppDBContex.cs",
+              "RelativeToolTip": "DBDuginova\\Class\\AppDBContex.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-24T19:28:09.461Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "configDB.json",
+              "DocumentMoniker": "C:\\DB\\DBS\\D\\DBDuginova\\JSON\\configDB.json",
+              "RelativeDocumentMoniker": "DBDuginova\\JSON\\configDB.json",
+              "ToolTip": "C:\\DB\\DBS\\D\\DBDuginova\\JSON\\configDB.json",
+              "RelativeToolTip": "DBDuginova\\JSON\\configDB.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-24T19:27:28.713Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UpdateWindows.xaml.cs",
+              "DocumentMoniker": "C:\\DB\\DBS\\D\\DBDuginova\\Windows\\UpdateWindows.xaml.cs",
+              "RelativeDocumentMoniker": "DBDuginova\\Windows\\UpdateWindows.xaml.cs",
+              "ToolTip": "C:\\DB\\DBS\\D\\DBDuginova\\Windows\\UpdateWindows.xaml.cs",
+              "RelativeToolTip": "DBDuginova\\Windows\\UpdateWindows.xaml.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAAADwAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-24T19:19:18.647Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\DB\\DBS\\D\\DBDuginova\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "DBDuginova\\MainWindow.xaml",
+              "ToolTip": "C:\\DB\\DBS\\D\\DBDuginova\\MainWindow.xaml",
+              "RelativeToolTip": "DBDuginova\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-10-24T19:19:07.333Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

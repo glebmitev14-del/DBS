@@ -1,0 +1,109 @@
+<Window x:Class="DBKomarov.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DBKomarov"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="55*"/>
+            <ColumnDefinition Width="45*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="55*"/>
+            <RowDefinition Height="45*"/>
+        </Grid.RowDefinitions>
+
+        <ListView Name="VehiclesListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="5">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="VehicleID" DisplayMemberBinding="{Binding VehicleID}"/>
+                    <GridViewColumn Header="VehicleName" DisplayMemberBinding="{Binding VehicleName}"/>
+                    <GridViewColumn Header="OperatingHours" DisplayMemberBinding="{Binding OperatingHours}"/>
+                    <GridViewColumn Header="Mileage" DisplayMemberBinding="{Binding Mileage}"/>
+                    <GridViewColumn Header="RepairsCount" DisplayMemberBinding="{Binding RepairsCount}"/>
+                    <GridViewColumn Header="Characteristics" DisplayMemberBinding="{Binding Characteristics}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView Name="RoutesListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="5" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="RouteID" DisplayMemberBinding="{Binding RouteID}"/>
+                    <GridViewColumn Header="RouteName" DisplayMemberBinding="{Binding RouteName}"/>
+                    <GridViewColumn Header="VehicleID" DisplayMemberBinding="{Binding VehicleID}"/>
+                    <GridViewColumn Header="DriverID" DisplayMemberBinding="{Binding DriverID}"/>
+                    <GridViewColumn Header="WorkSchedule" DisplayMemberBinding="{Binding WorkSchedule}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView Name="DriversListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="5" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="DriverID" DisplayMemberBinding="{Binding DriverID}"/>
+                    <GridViewColumn Header="LastName" DisplayMemberBinding="{Binding LastName}"/>
+                    <GridViewColumn Header="FirstName" DisplayMemberBinding="{Binding FirstName}"/>
+                    <GridViewColumn Header="Patronymic" DisplayMemberBinding="{Binding Patronymic}"/>
+                    <GridViewColumn Header="BirthYear" DisplayMemberBinding="{Binding BirthYear}"/>
+                    <GridViewColumn Header="HireYear" DisplayMemberBinding="{Binding HireYear}"/>
+                    <GridViewColumn Header="Experience" DisplayMemberBinding="{Binding Experience}"/>
+                    <GridViewColumn Header="Position" DisplayMemberBinding="{Binding Position}"/>
+                    <GridViewColumn Header="Gender" DisplayMemberBinding="{Binding Gender}"/>
+                    <GridViewColumn Header="Address" DisplayMemberBinding="{Binding Address}"/>
+                    <GridViewColumn Header="City" DisplayMemberBinding="{Binding City}"/>
+                    <GridViewColumn Header="Phone" DisplayMemberBinding="{Binding Phone}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView Name="EmployeesListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="5" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="EmployeeID" DisplayMemberBinding="{Binding EmployeeID}"/>
+                    <GridViewColumn Header="Position" DisplayMemberBinding="{Binding Position}"/>
+                    <GridViewColumn Header="LastName" DisplayMemberBinding="{Binding LastName}"/>
+                    <GridViewColumn Header="FirstName" DisplayMemberBinding="{Binding FirstName}"/>
+                    <GridViewColumn Header="Patronymic" DisplayMemberBinding="{Binding Patronymic}"/>
+                    <GridViewColumn Header="BirthYear" DisplayMemberBinding="{Binding BirthYear}"/>
+                    <GridViewColumn Header="HireYear" DisplayMemberBinding="{Binding HireYear}"/>
+                    <GridViewColumn Header="Experience" DisplayMemberBinding="{Binding Experience}"/>
+                    <GridViewColumn Header="Gender" DisplayMemberBinding="{Binding Gender}"/>
+                    <GridViewColumn Header="Address" DisplayMemberBinding="{Binding Address}"/>
+                    <GridViewColumn Header="City" DisplayMemberBinding="{Binding City}"/>
+                    <GridViewColumn Header="Phone" DisplayMemberBinding="{Binding Phone}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView Name="GarageFacilitiesListView" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="5" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="GarageRecordID" DisplayMemberBinding="{Binding GarageRecordID}"/>
+                    <GridViewColumn Header="GarageName" DisplayMemberBinding="{Binding GarageName}"/>
+                    <GridViewColumn Header="VehicleID" DisplayMemberBinding="{Binding VehicleID}"/>
+                    <GridViewColumn Header="RepairType" DisplayMemberBinding="{Binding RepairType}"/>
+                    <GridViewColumn Header="AdmissionDate" DisplayMemberBinding="{Binding AdmissionDate}"/>
+                    <GridViewColumn Header="IssueDate" DisplayMemberBinding="{Binding IssueDate}"/>
+                    <GridViewColumn Header="RepairResult" DisplayMemberBinding="{Binding RepairResult}"/>
+                    <GridViewColumn Header="EmployeeID" DisplayMemberBinding="{Binding EmployeeID}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Margin="20,10,180,0">
+            <CheckBox Name="CheckBoxVehicles" Margin="0,6" Content="Vehicles" Click="CheckBox_Vehicles"></CheckBox>
+            <CheckBox Name="CheckBoxRoutes" Margin="0,6" Content="Routes" Click="CheckBox_Routes"></CheckBox>
+            <CheckBox Name="CheckBoxDrivers" Margin="0,6" Content="Drivers" Click="CheckBox_Drivers"></CheckBox>
+            <CheckBox Name="CheckBoxEmployees" Margin="0,6" Content="Employees" Click="CheckBox_Employees"></CheckBox>
+            <CheckBox Name="CheckBoxGarageFacilities" Margin="0,6" Content="GarageFacilities" Click="CheckBox_GarageFacilities"></CheckBox>
+        </StackPanel>
+        <Button Grid.Row="1" Grid.Column="0" Content="Показать данные" HorizontalAlignment="Right" Margin="0,20,25,0" VerticalAlignment="Top" Width="130" Height="45" Click="ShowDataDB"/>
+
+        <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
+            <Button Content="Добавить" Margin="60,8" Height="42" Click="AddOpenWindows"/>
+            <Button Content="Удалить" Margin="60,8" Height="42" Click="DeleteOpenWindows"/>
+            <Button Content="Обновить" Margin="60,8" Height="42" Click="UpdateOpenWindows"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

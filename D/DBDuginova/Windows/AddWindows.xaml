@@ -1,0 +1,18 @@
+<Window x:Class="DBDuginova.Windows.AddWindows"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DBDuginova.Windows"
+        mc:Ignorable="d"
+        Title="AddWindows" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Name="DStackPanel" Margin="20,10"/>
+
+        <Button Content="Сохранить" Grid.Row="1" Width="140" Height="35" Margin="10" HorizontalAlignment="Center" Click="AddAndSaveData"></Button>
+    </Grid>
+</Window>

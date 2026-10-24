@@ -1,0 +1,6 @@
+{
+  "database": {
+    "server": "(localdb)\\MSSQLLocalDB",
+    "database": "CityAutoEnterprise_Komarov"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\DB\\DBS\\M\\vs\\DBMitev\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C6F71D83-06F9-3A22-86C7-3FB94A013B4F}|DBMitev\\DBMitev.csproj|c:\\db\\dbs\\m\\vs\\dbmitev\\dbmitev\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{C6F71D83-06F9-3A22-86C7-3FB94A013B4F}|DBMitev\\DBMitev.csproj|solutionrelative:dbmitev\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\DB\\DBS\\M\\vs\\DBMitev\\DBMitev\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "DBMitev\\MainWindow.xaml",
+              "ToolTip": "C:\\DB\\DBS\\M\\vs\\DBMitev\\DBMitev\\MainWindow.xaml",
+              "RelativeToolTip": "DBMitev\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-10-24T17:16:24.898Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
