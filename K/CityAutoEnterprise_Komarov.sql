@@ -1,8 +1,4 @@
--- ============================================================================
--- Индивидуальное задание: Разработка базы данных «Информационная система автопредприятия города»
--- Вариант 6. Выполнил студент гр. СА-24: Комаров П.С.
--- СУБД: Microsoft SQL Server (T-SQL)
--- ============================================================================
+
 
 USE master;
 GO
@@ -20,12 +16,6 @@ GO
 USE CityAutoEnterprise_Komarov;
 GO
 
--- ============================================================================
--- 1. СОЗДАНИЕ ТАБЛИЦ БАЗЫ ДАННЫХ (5 таблиц по варианту №6)
--- ============================================================================
-
--- Таблица 1: Автотранспорт (Vehicles)
--- Атрибуты по заданию: название транспорта, кол-во наработки, пробег, кол-во ремонтов, характеристика
 CREATE TABLE dbo.Vehicles (
     VehicleID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Vehicles PRIMARY KEY,
     VehicleName NVARCHAR(150) NOT NULL,
@@ -39,8 +29,6 @@ CREATE TABLE dbo.Vehicles (
 );
 GO
 
--- Таблица 2: Водители (Drivers)
--- Атрибуты по заданию: фамилия, имя, отчество, год рождения, год поступления на работу, стаж, должность, пол, адрес, город, телефон
 CREATE TABLE dbo.Drivers (
     DriverID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Drivers PRIMARY KEY,
     LastName NVARCHAR(50) NOT NULL,
@@ -58,8 +46,7 @@ CREATE TABLE dbo.Drivers (
 );
 GO
 
--- Таблица 3: Маршруты (Routes)
--- Атрибуты по заданию: название маршрута, транспорт, водитель, график работы
+
 CREATE TABLE dbo.Routes (
     RouteID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Routes PRIMARY KEY,
     VehicleID INT NOT NULL,
@@ -73,7 +60,6 @@ CREATE TABLE dbo.Routes (
 );
 GO
 
--- Таблица 4: Сотрудники (Employees)
 -- Атрибуты по заданию: должность (техники, сварщики, слесари, сборщики и др.), фамилия, имя, отчество, год рождения, год поступления на работу, стаж, пол, адрес, город, телефон
 CREATE TABLE dbo.Employees (
     EmployeeID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Employees PRIMARY KEY,
@@ -92,8 +78,6 @@ CREATE TABLE dbo.Employees (
 );
 GO
 
--- Таблица 5: Гаражное хозяйство (GarageFacilities)
--- Атрибуты по заданию: название гаража, транспорт на ремонте, вид ремонта, дата поступления, дата выдачи после ремонта, результат ремонта, персонал, производящий ремонт
 CREATE TABLE dbo.GarageFacilities (
     GarageRecordID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_GarageFacilities PRIMARY KEY,
     VehicleID INT NOT NULL,
@@ -110,9 +94,6 @@ CREATE TABLE dbo.GarageFacilities (
 );
 GO
 
--- ============================================================================
--- 2. ЗАПОЛНЕНИЕ ТАБЛИЦ ДАННЫМИ (по 6 записей в каждую таблицу)
--- ============================================================================
 
 INSERT INTO dbo.Vehicles (VehicleName, OperatingHours, Mileage, RepairsCount, Characteristics) VALUES
 (N'Автобус ЛиАЗ-5292',           14200, 285400, 3, N'Дизельный, 114 мест, низкопольный городской автобус'),
@@ -159,12 +140,6 @@ INSERT INTO dbo.GarageFacilities (VehicleID, EmployeeID, GarageName, RepairType,
 (6, 1, N'Ремонтный бокс №2', N'Капитальный ремонт подвески',         '2026-10-15', '2026-10-18', N'Исправен, ходовая часть в норме');
 GO
 
--- ============================================================================
--- 3. ТРИГГЕРЫ (3 триггера по заданию)
--- ============================================================================
-
--- Триггер 1: При добавлении новой записи о ремонте в таблицу GarageFacilities
--- автоматически увеличивает счетчик ремонтов RepairsCount у транспорта в таблице Vehicles
 CREATE TRIGGER TR_GarageFacilities_IncrementRepairs
 ON GarageFacilities
 AFTER INSERT
@@ -178,8 +153,6 @@ BEGIN
 END;
 GO
 
--- Триггер 2: При попытке добавить водителя, чей возраст на момент приема на работу
--- меньше 18 лет (HireYear - BirthYear < 18), отменяет транзакцию и выводит ошибку
 CREATE TRIGGER TR_Drivers_CheckAge
 ON Drivers
 AFTER INSERT, UPDATE
@@ -194,8 +167,6 @@ BEGIN
 END;
 GO
 
--- Триггер 3: При попытке указать дату выдачи после ремонта раньше даты поступления
--- в гараж отменяет транзакцию и выводит ошибку
 CREATE TRIGGER TR_GarageFacilities_CheckDates
 ON GarageFacilities
 AFTER INSERT, UPDATE
@@ -210,36 +181,30 @@ BEGIN
 END;
 GO
 
--- ============================================================================
--- 4. ЗАПРОСЫ К БАЗЕ ДАННЫХ (5 запросов по заданию)
--- ============================================================================
 
--- Запрос 1: Вывести список всех водителей автопредприятия со стажем работы более 10 лет
 SELECT LastName, FirstName, Patronymic, Position, Experience, City, Phone
 FROM Drivers
 WHERE Experience > 10;
 GO
 
--- Запрос 2: Вывести список маршрутов с указанием названия транспорта, фамилии водителя и графика работы
 SELECT r.RouteName, v.VehicleName, d.LastName AS DriverLastName, r.WorkSchedule
 FROM Routes r
 INNER JOIN Vehicles v ON r.VehicleID = v.VehicleID
 INNER JOIN Drivers d ON r.DriverID = d.DriverID;
 GO
 
--- Запрос 3: Посчитать общее количество проведённых ремонтов в каждом гараже
 SELECT GarageName, COUNT(GarageRecordID) AS TotalRepairs
 FROM GarageFacilities
 GROUP BY GarageName;
 GO
 
--- Запрос 4: Показать все транспортные средства, их наработку и пробег по убыванию пробега
+
 SELECT VehicleName, OperatingHours, Mileage, RepairsCount, Characteristics
 FROM Vehicles
 ORDER BY Mileage DESC;
 GO
 
--- Запрос 5: Найти всех сотрудников ремонтной службы, занимающих должность «Слесарь»
+
 SELECT LastName, FirstName, Patronymic, Position, Experience, Phone
 FROM Employees
 WHERE Position = N'Слесарь';

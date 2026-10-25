@@ -1,8 +1,3 @@
--- ============================================================================
--- Индивидуальное задание: Разработка базы данных «Информационная система библиотеки»
--- Вариант 4. Выполнила студентка гр. СА-24: Дугинова Д.С.
--- СУБД: Microsoft SQL Server (T-SQL)
--- ============================================================================
 
 USE master;
 GO
@@ -20,12 +15,6 @@ GO
 USE LibrarySystem_Duginova;
 GO
 
--- ============================================================================
--- 1. СОЗДАНИЕ ТАБЛИЦ БАЗЫ ДАННЫХ (5 таблиц по варианту №4)
--- ============================================================================
-
--- Таблица 1: Библиотеки (Libraries)
--- Атрибуты по заданию: название, адрес, город
 CREATE TABLE dbo.Libraries (
     LibraryID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Libraries PRIMARY KEY,
     Name NVARCHAR(150) NOT NULL,
@@ -34,8 +23,6 @@ CREATE TABLE dbo.Libraries (
 );
 GO
 
--- Таблица 2: Фонд библиотеки (LibraryFunds)
--- Атрибуты по заданию: название фонда, библиотека, кол-во книг, кол-во журналов, кол-во газет, кол-во сборников, кол-во диссертаций, кол-во рефератов
 CREATE TABLE dbo.LibraryFunds (
     FundID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_LibraryFunds PRIMARY KEY,
     LibraryID INT NOT NULL,
@@ -51,16 +38,12 @@ CREATE TABLE dbo.LibraryFunds (
 );
 GO
 
--- Таблица 3: Тип литературы (LiteratureTypes)
--- Атрибуты по заданию: название типа
 CREATE TABLE dbo.LiteratureTypes (
     LiteratureTypeID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_LiteratureTypes PRIMARY KEY,
     TypeName NVARCHAR(100) NOT NULL
 );
 GO
 
--- Таблица 4: Сотрудники (Employees)
--- Атрибуты по заданию: фамилия сотрудника, библиотека, должность, год рождения, год поступления на работу, образование, зарплата
 CREATE TABLE dbo.Employees (
     EmployeeID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Employees PRIMARY KEY,
     LibraryID INT NOT NULL,
@@ -75,8 +58,6 @@ CREATE TABLE dbo.Employees (
 );
 GO
 
--- Таблица 5: Пополнение фонда (FundReplenishments)
--- Атрибуты по заданию: фонд, сотрудник, дата, название источника литературы, тип литературы, издательство, дата издания, кол-во экземпляров
 CREATE TABLE dbo.FundReplenishments (
     ReplenishmentID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_FundReplenishments PRIMARY KEY,
     FundID INT NOT NULL,
@@ -96,9 +77,6 @@ CREATE TABLE dbo.FundReplenishments (
 );
 GO
 
--- ============================================================================
--- 2. ЗАПОЛНЕНИЕ ТАБЛИЦ ДАННЫМИ (по 6 записей в каждую таблицу)
--- ============================================================================
 
 INSERT INTO dbo.Libraries (Name, Address, City) VALUES
 (N'Центральная городская библиотека им. Е.И. Носова', N'ул. Октябрьская, д. 40',   N'Железногорск'),
@@ -145,12 +123,7 @@ INSERT INTO dbo.FundReplenishments (FundID, EmployeeID, LiteratureTypeID, Replen
 (6, 6, 5, '2026-10-15', N'Автоматизация библиотечных каталогов на SQL Server',N'ДМК Пресс',    '2025-09-30',  5);
 GO
 
--- ============================================================================
--- 3. ТРИГГЕРЫ (3 триггера по заданию)
--- ============================================================================
 
--- Триггер 1: При добавлении записи о пополнении фонда в таблицу FundReplenishments
--- автоматически увеличивает счетчик книг BooksCount в таблице LibraryFunds
 CREATE TRIGGER TR_FundReplenishments_AddBooks
 ON FundReplenishments
 AFTER INSERT
@@ -164,8 +137,6 @@ BEGIN
 END;
 GO
 
--- Триггер 2: При попытке добавить сотрудника, чей возраст на момент поступления
--- на работу меньше 18 лет (HireYear - BirthYear < 18), отменяет транзакцию и выводит ошибку
 CREATE TRIGGER TR_Employees_CheckAge
 ON Employees
 AFTER INSERT, UPDATE
@@ -180,8 +151,6 @@ BEGIN
 END;
 GO
 
--- Триггер 3: При попытке добавить запись о пополнении фонда, где дата издания
--- литературы позже даты поступления в фонд, отменяет транзакцию и выводит ошибку
 CREATE TRIGGER TR_FundReplenishments_CheckDates
 ON FundReplenishments
 AFTER INSERT, UPDATE
@@ -196,17 +165,12 @@ BEGIN
 END;
 GO
 
--- ============================================================================
--- 4. ЗАПРОСЫ К БАЗЕ ДАННЫХ (5 запросов по заданию)
--- ============================================================================
 
--- Запрос 1: Вывести список всех сотрудников с высшим образованием и зарплатой выше 40 000 руб.
 SELECT LastName, Position, Education, HireYear, Salary
 FROM Employees
 WHERE Education = N'Высшее' AND Salary > 40000;
 GO
 
--- Запрос 2: Вывести журнал пополнения фонда с названием фонда, фамилией сотрудника и типом литературы
 SELECT f.FundName, e.LastName AS EmployeeLastName, t.TypeName, r.SourceTitle, r.CopiesCount
 FROM FundReplenishments r
 INNER JOIN LibraryFunds f ON r.FundID = f.FundID
@@ -214,19 +178,19 @@ INNER JOIN Employees e ON r.EmployeeID = e.EmployeeID
 INNER JOIN LiteratureTypes t ON r.LiteratureTypeID = t.LiteratureTypeID;
 GO
 
--- Запрос 3: Посчитать общее количество библиотек в каждом городе
+
 SELECT City, COUNT(LibraryID) AS TotalLibraries
 FROM Libraries
 GROUP BY City;
 GO
 
--- Запрос 4: Показать все фонды библиотек и количество книг в них по убыванию объема фонда
+
 SELECT FundName, BooksCount, MagazinesCount, NewspapersCount, CollectionsCount
 FROM LibraryFunds
 ORDER BY BooksCount DESC;
 GO
 
--- Запрос 5: Найти все поступления литературы от издательства «Просвещение»
+
 SELECT SourceTitle, Publisher, PublishDate, ReplenishmentDate, CopiesCount
 FROM FundReplenishments
 WHERE Publisher = N'Просвещение';
