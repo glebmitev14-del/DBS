@@ -1,0 +1,246 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R1-Gateway
+!
+!
+!
+!
+ip dhcp excluded-address 192.168.10.1 192.168.10.9
+ip dhcp excluded-address 192.168.20.1 192.168.20.9
+ip dhcp excluded-address 192.168.30.1 192.168.30.9
+ip dhcp excluded-address 192.168.100.1 192.168.100.9
+!
+ip dhcp pool BUH
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ip dhcp pool SALES
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ip dhcp pool IT
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+ip dhcp pool VOICE
+ network 192.168.100.0 255.255.255.0
+ default-router 192.168.100.1
+ option 150 ip 192.168.100.1
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2811/K9 sn FTX1017TDDA-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ description TRUNK to SW0-Core Fa0/3
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/0.10
+ description VLAN10 Buhgalteriya
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+!
+interface FastEthernet0/0.20
+ description VLAN20 Otdel prodazh
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+!
+interface FastEthernet0/0.30
+ description VLAN30 IT-otdel
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+!
+interface FastEthernet0/0.40
+ description VLAN40 Servery
+ encapsulation dot1Q 40
+ ip address 192.168.40.1 255.255.255.0
+!
+interface FastEthernet0/0.100
+ description VLAN100 VOICE
+ encapsulation dot1Q 100
+ ip address 192.168.100.1 255.255.255.0
+!
+interface FastEthernet0/1
+ description unused
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+telephony-service
+ max-ephones 13
+ max-dn 13
+ ip source-address 192.168.100.1 port 2000
+ auto assign 1 to 13
+!
+ephone-dn 1
+ number 1001
+!
+ephone-dn 2
+ number 1002
+!
+ephone-dn 3
+ number 1003
+!
+ephone-dn 4
+ number 1004
+!
+ephone-dn 5
+ number 2001
+!
+ephone-dn 6
+ number 3001
+!
+ephone-dn 7
+ number 3002
+!
+ephone-dn 8
+ number 3003
+!
+ephone-dn 9
+ number 3004
+!
+ephone-dn 10
+ number 3005
+!
+ephone-dn 11
+ number 3006
+!
+ephone-dn 12
+ number 3007
+!
+ephone-dn 13
+ number 3008
+!
+ephone 1
+ device-security-mode none
+ mac-address 0030.F287.EE5C
+ type 7960
+ button 1:1
+!
+ephone 2
+ device-security-mode none
+ mac-address 00E0.F9BA.A200
+ type 7960
+ button 1:2
+!
+ephone 3
+ device-security-mode none
+ mac-address 0002.161D.69A1
+ type 7960
+ button 1:3
+!
+ephone 4
+ device-security-mode none
+ mac-address 000C.854E.6010
+ type 7960
+ button 1:4
+!
+ephone 5
+ device-security-mode none
+ mac-address 0005.5EC1.810E
+ type 7960
+ button 1:5
+!
+ephone 6
+ device-security-mode none
+ mac-address 0010.11C0.4C6B
+ type 7960
+ button 1:6
+!
+ephone 7
+ device-security-mode none
+ mac-address 0007.ECC0.8EF7
+ type 7960
+ button 1:7
+!
+ephone 8
+ device-security-mode none
+ mac-address 000C.CF5C.F6A6
+ type 7960
+ button 1:8
+!
+ephone 9
+ device-security-mode none
+ mac-address 0006.2A71.2FED
+ type 7960
+ button 1:9
+!
+ephone 10
+ device-security-mode none
+ mac-address 00D0.9750.3A96
+ type 7960
+ button 1:10
+!
+ephone 11
+ device-security-mode none
+ mac-address 0001.96ED.E0E1
+ type 7960
+ button 1:11
+!
+ephone 12
+ device-security-mode none
+ mac-address 0060.7034.7BE0
+ type 7960
+ button 1:12
+!
+ephone 13
+ device-security-mode none
+ mac-address 000A.41A0.E317
+ type 7960
+ button 1:13
+!
+line con 0
+ logging synchronous
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end

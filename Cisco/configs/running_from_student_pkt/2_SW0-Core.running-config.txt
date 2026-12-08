@@ -1,0 +1,192 @@
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname SW0-Core
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 1,10,20,30,40,99-100 priority 4096
+!
+interface Port-channel1
+ description Po1 to SW1-IT
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,99-100
+ switchport mode trunk
+!
+interface FastEthernet0/1
+ description LACP to SW1-IT Fa0/1
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,99-100
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/2
+ description LACP to SW1-IT Fa0/2
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,99-100
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/3
+ description TRUNK to R1-Gateway Fa0/0
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,99-100
+ switchport mode trunk
+!
+interface FastEthernet0/4
+ description AP-SALES-WiFi (Wi-Fi Office_WiFi)
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/5
+ description Phone-SALES-2001 (sales)
+ switchport access vlan 20
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/6
+ description SRV-File
+ switchport access vlan 40
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/7
+ description SRV-Mail
+ switchport access vlan 40
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/8
+ description Phone-BUH-1001 + PC-BUH-1
+ switchport access vlan 10
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/9
+ description Phone-BUH-1002 + PC-BUH-2
+ switchport access vlan 10
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/10
+ description Phone-BUH-1003 + PC-BUH-3
+ switchport access vlan 10
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/11
+ description Phone-BUH-1004 + PC-BUH-4
+ switchport access vlan 10
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/12
+ description Printer-BUH
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/13
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/14
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/15
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/16
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/17
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/18
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/20
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/21
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/22
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/23
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/24
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/2
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+ logging synchronous
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end

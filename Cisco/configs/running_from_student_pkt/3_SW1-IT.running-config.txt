@@ -1,0 +1,194 @@
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname SW1-IT
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 1,10,20,30,40,99-100 priority 8192
+!
+interface Port-channel1
+ description Po1 to SW0-Core
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,99-100
+ switchport mode trunk
+!
+interface FastEthernet0/1
+ description LACP to SW0-Core Fa0/1
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,99-100
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/2
+ description LACP to SW0-Core Fa0/2
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,99-100
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/3
+ description Phone-IT-3001 + PC-IT-1
+ switchport access vlan 30
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/4
+ description Phone-IT-3002 + PC-IT-2
+ switchport access vlan 30
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/5
+ description Phone-IT-3003 + PC-IT-3
+ switchport access vlan 30
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/6
+ description Phone-IT-3004 + PC-IT-4
+ switchport access vlan 30
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/7
+ description Phone-IT-3005 + PC-IT-5
+ switchport access vlan 30
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/8
+ description Phone-IT-3006 + PC-IT-6
+ switchport access vlan 30
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/9
+ description Phone-IT-3007 + PC-IT-7
+ switchport access vlan 30
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/10
+ description Phone-IT-3008 + PC-IT-8
+ switchport access vlan 30
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+!
+interface FastEthernet0/11
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/12
+ description Printer-IT
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/13
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/14
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/15
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/16
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/17
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/18
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/20
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/21
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/22
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/23
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/24
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/2
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+ logging synchronous
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
