@@ -34,7 +34,6 @@ interface range FastEthernet0/1 - 2
  switchport mode trunk
  switchport trunk native vlan 99
  switchport trunk allowed vlan 10,20,30,40,99
- channel-protocol lacp
  channel-group 1 mode active
  no shutdown
 exit

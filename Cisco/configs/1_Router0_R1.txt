@@ -68,7 +68,6 @@ telephony-service
  max-dn 3
  ip source-address 192.168.40.1 port 2000
  auto assign 1 to 3
- create cnf-files
 exit
 ephone-dn 1
  number 1001
@@ -79,6 +78,26 @@ exit
 ephone-dn 3
  number 3001
 exit
+! ---- Жёсткая привязка номеров к телефонам (MAC = BUILD_IN_ADDR телефонов из .pkt) ----
+! IP Phone0 (бухгалтерия) -> 1001, IP Phone1 (продажи) -> 2001, IP Phone2 (IT) -> 3001
+ephone 1
+ device-security-mode none
+ mac-address 0030.F287.EE5C
+ type 7960
+ button 1:1
+exit
+ephone 2
+ device-security-mode none
+ mac-address 0005.5EC1.810E
+ type 7960
+ button 1:2
+exit
+ephone 3
+ device-security-mode none
+ mac-address 0010.11C0.4C6B
+ type 7960
+ button 1:3
+exit
 !
 line console 0
  logging synchronous
@@ -86,32 +105,3 @@ exit
 end
 write memory
 !
-! ============================================================
-! ВАРИАНТ Б (по желанию, ПОСЛЕ регистрации телефонов): жёсткая привязка номеров к
-! конкретным телефонам, чтобы 1001=бухгалтерия, 2001=продажи, 3001=IT.
-! MAC брать из `show ephone` (в PT это MAC телефона). Из .pkt: у IP Phone0
-! 00D0.BA0B.AE01/02, IP Phone1 00E0.B000.7201/02, IP Phone2 0006.2A47.4701/02.
-! Если auto assign уже раздал номера — сначала `no auto assign` в telephony-service.
-!
-! configure terminal
-! telephony-service
-!  no auto assign
-! exit
-! ephone 1
-!  mac-address <MAC IP Phone0 из show ephone>
-!  type 7960
-!  button 1:1
-! exit
-! ephone 2
-!  mac-address <MAC IP Phone1>
-!  type 7960
-!  button 1:2
-! exit
-! ephone 3
-!  mac-address <MAC IP Phone2>
-!  type 7960
-!  button 1:3
-! exit
-! end
-! write memory
-! ============================================================
