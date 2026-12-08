@@ -1,97 +1,196 @@
 ! ============================================================
-! Switch0 (Catalyst 2960-24TT) -> hostname SW0   (корневой мост STP)
-! Fa0/1-2  -> Switch1 Fa0/1-2  (EtherChannel Po1, LACP)
-! Fa0/3    -> Router0 Fa0/0    (trunk)
-! Fa0/4    -> точка доступа OP_PT_0 (VLAN 20)
-! Fa0/5    -> IP Phone1 (отдел продаж, VLAN 20)
-! Fa0/6-7  -> File_Server, Mail_server (VLAN 40)
-! Fa0/8-11 -> B_PC0..B_PC3 (VLAN 10); Fa0/12 -> B_Printer0 (VLAN 10)
-! Fa0/13   -> IP Phone0 (бухгалтерия, VLAN 10)
+! Switch0 (2960-24TT) -> SW0 (корень STP)
+! Fa0/1-2 Po1 LACP -> SW1; Fa0/3 trunk -> R1; Fa0/4 AP (VLAN20); Fa0/5 IP Phone1 2001 (VLAN20 + voice 100)
+! Fa0/6-7 серверы (VLAN40); Fa0/8-11 телефон+ПК бухгалтерии (VLAN10 + voice 100); Fa0/12 B_Printer0 (VLAN10)
+! Fa0/13-24, Gi0/1-2 не используются (shutdown)
 ! ============================================================
 enable
 configure terminal
 hostname SW0
 no ip domain-lookup
-!
 vlan 10
  name BUH
+exit
 vlan 20
  name SALES
+exit
 vlan 30
  name IT
+exit
 vlan 40
  name SERVERS
+exit
 vlan 99
  name NATIVE
 exit
-!
+vlan 100
+ name VOICE
+exit
 spanning-tree mode rapid-pvst
-spanning-tree vlan 1,10,20,30,40,99 priority 4096
-!
-! ---- Динамическое агрегирование (LACP) между коммутаторами ----
-interface range FastEthernet0/1 - 2
- description LACP to SW1 Fa0/1-2
- switchport mode trunk
+spanning-tree vlan 1,10,20,30,40,99,100 priority 4096
+interface FastEthernet0/1
+ description LACP to SW1 Fa0/1
  switchport trunk native vlan 99
- switchport trunk allowed vlan 10,20,30,40,99
+ switchport trunk allowed vlan 10,20,30,40,99,100
+ switchport mode trunk
  channel-group 1 mode active
- no shutdown
+exit
+interface FastEthernet0/2
+ description LACP to SW1 Fa0/2
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,99,100
+ switchport mode trunk
+ channel-group 1 mode active
 exit
 interface Port-channel1
  description Po1 to SW1
- switchport mode trunk
  switchport trunk native vlan 99
- switchport trunk allowed vlan 10,20,30,40,99
+ switchport trunk allowed vlan 10,20,30,40,99,100
+ switchport mode trunk
 exit
-!
-! ---- Trunk к маршрутизатору ----
 interface FastEthernet0/3
  description TRUNK to R1 Fa0/0
- switchport mode trunk
  switchport trunk native vlan 99
- switchport trunk allowed vlan 10,20,30,40,99
+ switchport trunk allowed vlan 10,20,30,40,99,100
+ switchport mode trunk
 exit
-!
-! ---- Порты доступа ----
 interface FastEthernet0/4
  description AP OP_PT_0 (Wi-Fi sales)
- switchport mode access
  switchport access vlan 20
+ switchport mode access
  spanning-tree portfast
 exit
 interface FastEthernet0/5
- description IP Phone1 (sales)
- switchport mode access
+ description IP Phone1 2001 (sales)
  switchport access vlan 20
+ switchport mode access
+ switchport voice vlan 100
  spanning-tree portfast
 exit
-interface range FastEthernet0/6 - 7
- description Servers
- switchport mode access
+interface FastEthernet0/6
+ description File_Server
  switchport access vlan 40
+ switchport mode access
  spanning-tree portfast
 exit
-interface range FastEthernet0/8 - 13
- description Buhgalteriya (PC, printer, phone)
+interface FastEthernet0/7
+ description Mail_server
+ switchport access vlan 40
  switchport mode access
+ spanning-tree portfast
+exit
+interface FastEthernet0/8
+ description IP Phone0 1001 + B_PC0
  switchport access vlan 10
+ switchport mode access
+ switchport voice vlan 100
  spanning-tree portfast
 exit
-!
-! ---- Неиспользуемые порты ----
-interface range FastEthernet0/14 - 24
+interface FastEthernet0/9
+ description IP Phone3 1002 + B_PC1
+ switchport access vlan 10
  switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+exit
+interface FastEthernet0/10
+ description IP Phone4 1003 + B_PC2
+ switchport access vlan 10
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+exit
+interface FastEthernet0/11
+ description IP Phone5 1004 + B_PC3
+ switchport access vlan 10
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
+exit
+interface FastEthernet0/12
+ description B_Printer0
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+exit
+interface FastEthernet0/13
  switchport access vlan 99
+ switchport mode access
  shutdown
 exit
-interface range GigabitEthernet0/1 - 2
- switchport mode access
+interface FastEthernet0/14
  switchport access vlan 99
+ switchport mode access
  shutdown
 exit
-!
-line console 0
+interface FastEthernet0/15
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+exit
+interface FastEthernet0/16
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+exit
+interface FastEthernet0/17
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+exit
+interface FastEthernet0/18
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+exit
+interface FastEthernet0/19
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+exit
+interface FastEthernet0/20
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+exit
+interface FastEthernet0/21
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+exit
+interface FastEthernet0/22
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+exit
+interface FastEthernet0/23
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+exit
+interface FastEthernet0/24
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+exit
+interface GigabitEthernet0/1
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+exit
+interface GigabitEthernet0/2
+ switchport access vlan 99
+ switchport mode access
+ shutdown
+exit
+line con 0
  logging synchronous
+exit
+line vty 0 4
+ login
+exit
+line vty 5 15
+ login
 exit
 end
 write memory

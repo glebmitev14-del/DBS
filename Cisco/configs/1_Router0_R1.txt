@@ -1,85 +1,131 @@
 ! ============================================================
 ! Router0 (Cisco 2811) -> hostname R1
-! Роль: router-on-a-stick (межVLAN-маршрутизация), DHCP, IP-телефония (CME)
-! Подключение: Fa0/0 <-> Switch0 Fa0/3 (trunk)
-! Вставлять в CLI Packet Tracer целиком (вкладка CLI -> Enter при запросе)
+! router-on-a-stick (VLAN 10/20/30/40 + VOICE 100), DHCP, Cisco CME (13 телефонов)
+! Fa0/0 <-> SW0 Fa0/3 (trunk)
+! Привязка телефонов (MAC = BUILD_IN_ADDR телефона в .pkt):
+!   ephone  1 -> 1001  IP Phone0  MAC 0030.F287.EE5C  Switch0 Fa0/8  PC: B_PC0
+!   ephone  2 -> 1002  IP Phone3  MAC 00E0.F9BA.A200  Switch0 Fa0/9  PC: B_PC1
+!   ephone  3 -> 1003  IP Phone4  MAC 0002.161D.69A1  Switch0 Fa0/10  PC: B_PC2
+!   ephone  4 -> 1004  IP Phone5  MAC 000C.854E.6010  Switch0 Fa0/11  PC: B_PC3
+!   ephone  5 -> 2001  IP Phone1  MAC 0005.5EC1.810E  Switch0 Fa0/5  PC: -
+!   ephone  6 -> 3001  IP Phone2  MAC 0010.11C0.4C6B  Switch1 Fa0/3  PC: PC0(6)
+!   ephone  7 -> 3002  IP Phone6  MAC 0007.ECC0.8EF7  Switch1 Fa0/4  PC: PC0(1)
+!   ephone  8 -> 3003  IP Phone7  MAC 000C.CF5C.F6A6  Switch1 Fa0/5  PC: PC0(5)
+!   ephone  9 -> 3004  IP Phone8  MAC 0006.2A71.2FED  Switch1 Fa0/6  PC: PC0(4)(1)
+!   ephone 10 -> 3005  IP Phone9  MAC 00D0.9750.3A96  Switch1 Fa0/7  PC: PC0
+!   ephone 11 -> 3006  IP Phone10 MAC 0001.96ED.E0E1  Switch1 Fa0/8  PC: PC0(4)
+!   ephone 12 -> 3007  IP Phone11 MAC 0060.7034.7BE0  Switch1 Fa0/9  PC: PC0(3)
+!   ephone 13 -> 3008  IP Phone12 MAC 000A.41A0.E317  Switch1 Fa0/10  PC: PC0(2)
 ! ============================================================
 enable
 configure terminal
 hostname R1
-no ip domain-lookup
-!
-! ---- Физический интерфейс (без IP) и сабинтерфейсы по VLAN ----
-interface FastEthernet0/0
- description TRUNK to SW0 Fa0/3
- no ip address
- no shutdown
-!
-interface FastEthernet0/0.10
- description VLAN10 Buhgalteriya
- encapsulation dot1Q 10
- ip address 192.168.10.1 255.255.255.0
-!
-interface FastEthernet0/0.20
- description VLAN20 Otdel prodazh
- encapsulation dot1Q 20
- ip address 192.168.20.1 255.255.255.0
-!
-interface FastEthernet0/0.30
- description VLAN30 IT-otdel
- encapsulation dot1Q 30
- ip address 192.168.30.1 255.255.255.0
-!
-interface FastEthernet0/0.40
- description VLAN40 Servery
- encapsulation dot1Q 40
- ip address 192.168.40.1 255.255.255.0
-!
-interface FastEthernet0/1
- description unused
- shutdown
-exit
-!
-! ---- DHCP (серверам .40.10/.40.11 адреса заданы статически, пула для VLAN40 нет) ----
 ip dhcp excluded-address 192.168.10.1 192.168.10.9
 ip dhcp excluded-address 192.168.20.1 192.168.20.9
 ip dhcp excluded-address 192.168.30.1 192.168.30.9
-!
+ip dhcp excluded-address 192.168.100.1 192.168.100.9
 ip dhcp pool BUH
  network 192.168.10.0 255.255.255.0
  default-router 192.168.10.1
- option 150 ip 192.168.40.1
 exit
 ip dhcp pool SALES
  network 192.168.20.0 255.255.255.0
  default-router 192.168.20.1
- option 150 ip 192.168.40.1
 exit
 ip dhcp pool IT
  network 192.168.30.0 255.255.255.0
  default-router 192.168.30.1
- option 150 ip 192.168.40.1
 exit
-!
-! ---- IP-телефония: Cisco Unified CME на маршрутизаторе ----
-! option 150 в пулах выше отправляет телефоны 7960 на 192.168.40.1 (TFTP/CME)
+ip dhcp pool VOICE
+ network 192.168.100.0 255.255.255.0
+ default-router 192.168.100.1
+ option 150 ip 192.168.100.1
+exit
+no ip domain-lookup
+interface FastEthernet0/0
+ description TRUNK to SW0 Fa0/3
+ no ip address
+ duplex auto
+ speed auto
+ no shutdown
+exit
+interface FastEthernet0/0.10
+ description VLAN10 Buhgalteriya
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+exit
+interface FastEthernet0/0.20
+ description VLAN20 Otdel prodazh
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+exit
+interface FastEthernet0/0.30
+ description VLAN30 IT-otdel
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+exit
+interface FastEthernet0/0.40
+ description VLAN40 Servery
+ encapsulation dot1Q 40
+ ip address 192.168.40.1 255.255.255.0
+exit
+interface FastEthernet0/0.100
+ description VLAN100 VOICE
+ encapsulation dot1Q 100
+ ip address 192.168.100.1 255.255.255.0
+exit
+interface FastEthernet0/1
+ description unused
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+exit
 telephony-service
- max-ephones 3
- max-dn 3
- ip source-address 192.168.40.1 port 2000
- auto assign 1 to 3
+ max-ephones 13
+ max-dn 13
+ ip source-address 192.168.100.1 port 2000
+ auto assign 1 to 13
 exit
 ephone-dn 1
  number 1001
 exit
 ephone-dn 2
- number 2001
+ number 1002
 exit
 ephone-dn 3
+ number 1003
+exit
+ephone-dn 4
+ number 1004
+exit
+ephone-dn 5
+ number 2001
+exit
+ephone-dn 6
  number 3001
 exit
-! ---- Жёсткая привязка номеров к телефонам (MAC = BUILD_IN_ADDR телефонов из .pkt) ----
-! IP Phone0 (бухгалтерия) -> 1001, IP Phone1 (продажи) -> 2001, IP Phone2 (IT) -> 3001
+ephone-dn 7
+ number 3002
+exit
+ephone-dn 8
+ number 3003
+exit
+ephone-dn 9
+ number 3004
+exit
+ephone-dn 10
+ number 3005
+exit
+ephone-dn 11
+ number 3006
+exit
+ephone-dn 12
+ number 3007
+exit
+ephone-dn 13
+ number 3008
+exit
 ephone 1
  device-security-mode none
  mac-address 0030.F287.EE5C
@@ -88,20 +134,83 @@ ephone 1
 exit
 ephone 2
  device-security-mode none
- mac-address 0005.5EC1.810E
+ mac-address 00E0.F9BA.A200
  type 7960
  button 1:2
 exit
 ephone 3
  device-security-mode none
- mac-address 0010.11C0.4C6B
+ mac-address 0002.161D.69A1
  type 7960
  button 1:3
 exit
-!
-line console 0
+ephone 4
+ device-security-mode none
+ mac-address 000C.854E.6010
+ type 7960
+ button 1:4
+exit
+ephone 5
+ device-security-mode none
+ mac-address 0005.5EC1.810E
+ type 7960
+ button 1:5
+exit
+ephone 6
+ device-security-mode none
+ mac-address 0010.11C0.4C6B
+ type 7960
+ button 1:6
+exit
+ephone 7
+ device-security-mode none
+ mac-address 0007.ECC0.8EF7
+ type 7960
+ button 1:7
+exit
+ephone 8
+ device-security-mode none
+ mac-address 000C.CF5C.F6A6
+ type 7960
+ button 1:8
+exit
+ephone 9
+ device-security-mode none
+ mac-address 0006.2A71.2FED
+ type 7960
+ button 1:9
+exit
+ephone 10
+ device-security-mode none
+ mac-address 00D0.9750.3A96
+ type 7960
+ button 1:10
+exit
+ephone 11
+ device-security-mode none
+ mac-address 0001.96ED.E0E1
+ type 7960
+ button 1:11
+exit
+ephone 12
+ device-security-mode none
+ mac-address 0060.7034.7BE0
+ type 7960
+ button 1:12
+exit
+ephone 13
+ device-security-mode none
+ mac-address 000A.41A0.E317
+ type 7960
+ button 1:13
+exit
+line con 0
  logging synchronous
+exit
+line aux 0
+exit
+line vty 0 4
+ login
 exit
 end
 write memory
-!
