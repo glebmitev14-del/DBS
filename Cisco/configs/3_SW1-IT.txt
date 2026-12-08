@@ -1,12 +1,11 @@
 ! ============================================================
-! Switch0 (2960-24TT) -> SW0 (корень STP)
-! Fa0/1-2 Po1 LACP -> SW1; Fa0/3 trunk -> R1; Fa0/4 AP (VLAN20); Fa0/5 IP Phone1 2001 (VLAN20 + voice 100)
-! Fa0/6-7 серверы (VLAN40); Fa0/8-11 телефон+ПК бухгалтерии (VLAN10 + voice 100); Fa0/12 B_Printer0 (VLAN10)
-! Fa0/13-24, Gi0/1-2 не используются (shutdown)
+! SW1-IT (2960-24TT) -> SW1-IT
+! Fa0/1-2 Po1 LACP -> SW0-Core; Fa0/3-10 телефон+ПК IT (VLAN30 + voice 100); Fa0/11 свободен; Fa0/12 Printer-IT (VLAN30)
+! Fa0/11, Fa0/13-24, Gi0/1-2 не используются (shutdown)
 ! ============================================================
 enable
 configure terminal
-hostname SW0
+hostname SW1-IT
 no ip domain-lookup
 vlan 10
  name BUH
@@ -27,89 +26,91 @@ vlan 100
  name VOICE
 exit
 spanning-tree mode rapid-pvst
-spanning-tree vlan 1,10,20,30,40,99,100 priority 4096
+spanning-tree vlan 1,10,20,30,40,99,100 priority 8192
 interface FastEthernet0/1
- description LACP to SW1 Fa0/1
+ description LACP to SW0-Core Fa0/1
  switchport trunk native vlan 99
  switchport trunk allowed vlan 10,20,30,40,99,100
  switchport mode trunk
  channel-group 1 mode active
 exit
 interface FastEthernet0/2
- description LACP to SW1 Fa0/2
+ description LACP to SW0-Core Fa0/2
  switchport trunk native vlan 99
  switchport trunk allowed vlan 10,20,30,40,99,100
  switchport mode trunk
  channel-group 1 mode active
 exit
 interface Port-channel1
- description Po1 to SW1
+ description Po1 to SW0-Core
  switchport trunk native vlan 99
  switchport trunk allowed vlan 10,20,30,40,99,100
  switchport mode trunk
 exit
 interface FastEthernet0/3
- description TRUNK to R1 Fa0/0
- switchport trunk native vlan 99
- switchport trunk allowed vlan 10,20,30,40,99,100
- switchport mode trunk
+ description Phone-IT-3001 + PC-IT-1
+ switchport access vlan 30
+ switchport mode access
+ switchport voice vlan 100
+ spanning-tree portfast
 exit
 interface FastEthernet0/4
- description AP OP_PT_0 (Wi-Fi sales)
- switchport access vlan 20
+ description Phone-IT-3002 + PC-IT-2
+ switchport access vlan 30
  switchport mode access
+ switchport voice vlan 100
  spanning-tree portfast
 exit
 interface FastEthernet0/5
- description IP Phone1 2001 (sales)
- switchport access vlan 20
+ description Phone-IT-3003 + PC-IT-3
+ switchport access vlan 30
  switchport mode access
  switchport voice vlan 100
  spanning-tree portfast
 exit
 interface FastEthernet0/6
- description File_Server
- switchport access vlan 40
+ description Phone-IT-3004 + PC-IT-4
+ switchport access vlan 30
  switchport mode access
+ switchport voice vlan 100
  spanning-tree portfast
 exit
 interface FastEthernet0/7
- description Mail_server
- switchport access vlan 40
+ description Phone-IT-3005 + PC-IT-5
+ switchport access vlan 30
  switchport mode access
+ switchport voice vlan 100
  spanning-tree portfast
 exit
 interface FastEthernet0/8
- description IP Phone0 1001 + B_PC0
- switchport access vlan 10
+ description Phone-IT-3006 + PC-IT-6
+ switchport access vlan 30
  switchport mode access
  switchport voice vlan 100
  spanning-tree portfast
 exit
 interface FastEthernet0/9
- description IP Phone3 1002 + B_PC1
- switchport access vlan 10
+ description Phone-IT-3007 + PC-IT-7
+ switchport access vlan 30
  switchport mode access
  switchport voice vlan 100
  spanning-tree portfast
 exit
 interface FastEthernet0/10
- description IP Phone4 1003 + B_PC2
- switchport access vlan 10
+ description Phone-IT-3008 + PC-IT-8
+ switchport access vlan 30
  switchport mode access
  switchport voice vlan 100
  spanning-tree portfast
 exit
 interface FastEthernet0/11
- description IP Phone5 1004 + B_PC3
- switchport access vlan 10
+ switchport access vlan 99
  switchport mode access
- switchport voice vlan 100
- spanning-tree portfast
+ shutdown
 exit
 interface FastEthernet0/12
- description B_Printer0
- switchport access vlan 10
+ description Printer-IT
+ switchport access vlan 30
  switchport mode access
  spanning-tree portfast
 exit

@@ -1,25 +1,25 @@
 ! ============================================================
-! Router0 (Cisco 2811) -> hostname R1
+! R1-Gateway (Cisco 2811) -> hostname R1-Gateway
 ! router-on-a-stick (VLAN 10/20/30/40 + VOICE 100), DHCP, Cisco CME (13 телефонов)
-! Fa0/0 <-> SW0 Fa0/3 (trunk)
+! Fa0/0 <-> SW0-Core Fa0/3 (trunk)
 ! Привязка телефонов (MAC = BUILD_IN_ADDR телефона в .pkt):
-!   ephone  1 -> 1001  IP Phone0  MAC 0030.F287.EE5C  Switch0 Fa0/8  PC: B_PC0
-!   ephone  2 -> 1002  IP Phone3  MAC 00E0.F9BA.A200  Switch0 Fa0/9  PC: B_PC1
-!   ephone  3 -> 1003  IP Phone4  MAC 0002.161D.69A1  Switch0 Fa0/10  PC: B_PC2
-!   ephone  4 -> 1004  IP Phone5  MAC 000C.854E.6010  Switch0 Fa0/11  PC: B_PC3
-!   ephone  5 -> 2001  IP Phone1  MAC 0005.5EC1.810E  Switch0 Fa0/5  PC: -
-!   ephone  6 -> 3001  IP Phone2  MAC 0010.11C0.4C6B  Switch1 Fa0/3  PC: PC0(6)
-!   ephone  7 -> 3002  IP Phone6  MAC 0007.ECC0.8EF7  Switch1 Fa0/4  PC: PC0(1)
-!   ephone  8 -> 3003  IP Phone7  MAC 000C.CF5C.F6A6  Switch1 Fa0/5  PC: PC0(5)
-!   ephone  9 -> 3004  IP Phone8  MAC 0006.2A71.2FED  Switch1 Fa0/6  PC: PC0(4)(1)
-!   ephone 10 -> 3005  IP Phone9  MAC 00D0.9750.3A96  Switch1 Fa0/7  PC: PC0
-!   ephone 11 -> 3006  IP Phone10 MAC 0001.96ED.E0E1  Switch1 Fa0/8  PC: PC0(4)
-!   ephone 12 -> 3007  IP Phone11 MAC 0060.7034.7BE0  Switch1 Fa0/9  PC: PC0(3)
-!   ephone 13 -> 3008  IP Phone12 MAC 000A.41A0.E317  Switch1 Fa0/10  PC: PC0(2)
+!   ephone  1 -> 1001  Phone-BUH-1001  MAC 0030.F287.EE5C  SW0-Core Fa0/8  PC: PC-BUH-1
+!   ephone  2 -> 1002  Phone-BUH-1002  MAC 00E0.F9BA.A200  SW0-Core Fa0/9  PC: PC-BUH-2
+!   ephone  3 -> 1003  Phone-BUH-1003  MAC 0002.161D.69A1  SW0-Core Fa0/10  PC: PC-BUH-3
+!   ephone  4 -> 1004  Phone-BUH-1004  MAC 000C.854E.6010  SW0-Core Fa0/11  PC: PC-BUH-4
+!   ephone  5 -> 2001  Phone-SALES-2001  MAC 0005.5EC1.810E  SW0-Core Fa0/5  PC: -
+!   ephone  6 -> 3001  Phone-IT-3001  MAC 0010.11C0.4C6B  SW1-IT Fa0/3  PC: PC-IT-1
+!   ephone  7 -> 3002  Phone-IT-3002  MAC 0007.ECC0.8EF7  SW1-IT Fa0/4  PC: PC-IT-2
+!   ephone  8 -> 3003  Phone-IT-3003  MAC 000C.CF5C.F6A6  SW1-IT Fa0/5  PC: PC-IT-3
+!   ephone  9 -> 3004  Phone-IT-3004  MAC 0006.2A71.2FED  SW1-IT Fa0/6  PC: PC-IT-4
+!   ephone 10 -> 3005  Phone-IT-3005  MAC 00D0.9750.3A96  SW1-IT Fa0/7  PC: PC-IT-5
+!   ephone 11 -> 3006  Phone-IT-3006 MAC 0001.96ED.E0E1  SW1-IT Fa0/8  PC: PC-IT-6
+!   ephone 12 -> 3007  Phone-IT-3007 MAC 0060.7034.7BE0  SW1-IT Fa0/9  PC: PC-IT-7
+!   ephone 13 -> 3008  Phone-IT-3008 MAC 000A.41A0.E317  SW1-IT Fa0/10  PC: PC-IT-8
 ! ============================================================
 enable
 configure terminal
-hostname R1
+hostname R1-Gateway
 ip dhcp excluded-address 192.168.10.1 192.168.10.9
 ip dhcp excluded-address 192.168.20.1 192.168.20.9
 ip dhcp excluded-address 192.168.30.1 192.168.30.9
@@ -43,7 +43,7 @@ ip dhcp pool VOICE
 exit
 no ip domain-lookup
 interface FastEthernet0/0
- description TRUNK to SW0 Fa0/3
+ description TRUNK to SW0-Core Fa0/3
  no ip address
  duplex auto
  speed auto

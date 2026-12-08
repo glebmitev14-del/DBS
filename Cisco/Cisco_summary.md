@@ -27,6 +27,8 @@
 
 ## 3. Что реально внутри Practica_Hohlova.pkt
 
+> Разделы 1–4 описывают **исходный** файл со **старыми** именами устройств (Router0, B_PC0, IP Phone0 …). В готовом файле все устройства переименованы — таблица «старое → новое» в `PKT_README.md`; разделы 5–8 уже с новыми именами.
+
 Устройства (34): Router0 (2811), Switch0 и Switch1 (2960-24TT), File_Server, Mail_server, 4 ПК бухгалтерии (`B_PC0–3`) + `B_Printer0` + IP Phone0, AP `OP_PT_0` + 10 ноутбуков `OP_LP_0…(9)` (карта Linksys-WPC300N) + IP Phone1, 8 ПК IT (`PC0`, `PC0(1)…(6)`, `PC0(4)(1)`) + `Printer0` + IP Phone2.
 
 Кабели: Router0 Fa0/0–Switch0 Fa0/3; Switch0 Fa0/1 и Fa0/2 ↔ Switch1 Fa0/1 и Fa0/2 (два линка между коммутаторами); Switch0: AP Fa0/4, Phone1 Fa0/5, File_Server Fa0/6, Mail_server Fa0/7, B_PC0–3 Fa0/8–11, B_Printer0 Fa0/12, Phone0 Fa0/13; Switch1: 8 ПК Fa0/3–10, Phone2 Fa0/11, Printer0 Fa0/12.
@@ -62,10 +64,10 @@ VLAN/план сети в таблице; EtherChannel; DHCP; межVLAN-мар�
 
 | VLAN | Отдел | Хостов по ТЗ | Состав | Подсеть | Шлюз | DHCP-пул | Порты |
 |---|---|---|---|---|---|---|---|
-| 10 | Бухгалтерия | 5 | 4 ПК + принтер (у каждого ПК свой IP-телефон) | 192.168.10.0/24 | 192.168.10.1 | .10–.254 (исключены .1–.9) | SW0 Fa0/8–11 (телефон→ПК), Fa0/12 принтер |
-| 20 | Отдел продаж | 10 | 10 ноутбуков по Wi-Fi (+ AP, общий IP Phone1) | 192.168.20.0/24 | 192.168.20.1 | .10–.254 | SW0 Fa0/4 (AP), Fa0/5 (телефон) |
-| 30 | IT-отдел | 9 | 8 ПК + принтер (у каждого ПК свой IP-телефон) | 192.168.30.0/24 | 192.168.30.1 | .10–.254 | SW1 Fa0/3–10 (телефон→ПК), Fa0/12 принтер |
-| 40 | Серверы | 2 | File_Server .10, Mail_server .11 (статика) | 192.168.40.0/24 | 192.168.40.1 | нет (статика) | SW0 Fa0/6–7 |
+| 10 | Бухгалтерия | 5 | 4 ПК + принтер (у каждого ПК свой IP-телефон) | 192.168.10.0/24 | 192.168.10.1 | .10–.254 (исключены .1–.9) | SW0-Core Fa0/8–11 (телефон→ПК), Fa0/12 принтер |
+| 20 | Отдел продаж | 10 | 10 ноутбуков по Wi-Fi (+ AP, общий Phone-SALES-2001) | 192.168.20.0/24 | 192.168.20.1 | .10–.254 | SW0-Core Fa0/4 (AP), Fa0/5 (телефон) |
+| 30 | IT-отдел | 9 | 8 ПК + принтер (у каждого ПК свой IP-телефон) | 192.168.30.0/24 | 192.168.30.1 | .10–.254 | SW1-IT Fa0/3–10 (телефон→ПК), Fa0/12 принтер |
+| 40 | Серверы | 2 | SRV-File .10, SRV-Mail .11 (статика) | 192.168.40.0/24 | 192.168.40.1 | нет (статика) | SW0-Core Fa0/6–7 |
 | 99 | Native (заглушка) | — | только native VLAN на trunk | — | — | — | trunk |
 | 100 | VOICE (голос) | — | все 13 IP-телефонов (`switchport voice vlan 100`) | 192.168.100.0/24 | 192.168.100.1 | .10–.254, option 150 → 192.168.100.1 | порты телефонов |
 
@@ -75,28 +77,28 @@ IP-телефоны (13 шт.): у каждого из 12 ПК свой Cisco 79
 
 | ephone | Номер | Телефон | Чей | Порт коммутатора |
 |---|---|---|---|---|
-| 1 | 1001 | IP Phone0 | B_PC0 | SW0 Fa0/8 |
-| 2 | 1002 | IP Phone3 (новый) | B_PC1 | SW0 Fa0/9 |
-| 3 | 1003 | IP Phone4 (новый) | B_PC2 | SW0 Fa0/10 |
-| 4 | 1004 | IP Phone5 (новый) | B_PC3 | SW0 Fa0/11 |
-| 5 | 2001 | IP Phone1 | отдел продаж (общий) | SW0 Fa0/5 |
-| 6 | 3001 | IP Phone2 | PC0(6) | SW1 Fa0/3 |
-| 7 | 3002 | IP Phone6 (новый) | PC0(1) | SW1 Fa0/4 |
-| 8 | 3003 | IP Phone7 (новый) | PC0(5) | SW1 Fa0/5 |
-| 9 | 3004 | IP Phone8 (новый) | PC0(4)(1) | SW1 Fa0/6 |
-| 10 | 3005 | IP Phone9 (новый) | PC0 | SW1 Fa0/7 |
-| 11 | 3006 | IP Phone10 (новый) | PC0(4) | SW1 Fa0/8 |
-| 12 | 3007 | IP Phone11 (новый) | PC0(3) | SW1 Fa0/9 |
-| 13 | 3008 | IP Phone12 (новый) | PC0(2) | SW1 Fa0/10 |
+| 1 | 1001 | Phone-BUH-1001 | PC-BUH-1 | SW0-Core Fa0/8 |
+| 2 | 1002 | Phone-BUH-1002 (новый) | PC-BUH-2 | SW0-Core Fa0/9 |
+| 3 | 1003 | Phone-BUH-1003 (новый) | PC-BUH-3 | SW0-Core Fa0/10 |
+| 4 | 1004 | Phone-BUH-1004 (новый) | PC-BUH-4 | SW0-Core Fa0/11 |
+| 5 | 2001 | Phone-SALES-2001 | отдел продаж (общий) | SW0-Core Fa0/5 |
+| 6 | 3001 | Phone-IT-3001 | PC-IT-1 | SW1-IT Fa0/3 |
+| 7 | 3002 | Phone-IT-3002 (новый) | PC-IT-2 | SW1-IT Fa0/4 |
+| 8 | 3003 | Phone-IT-3003 (новый) | PC-IT-3 | SW1-IT Fa0/5 |
+| 9 | 3004 | Phone-IT-3004 (новый) | PC-IT-4 | SW1-IT Fa0/6 |
+| 10 | 3005 | Phone-IT-3005 (новый) | PC-IT-5 | SW1-IT Fa0/7 |
+| 11 | 3006 | Phone-IT-3006 (новый) | PC-IT-6 | SW1-IT Fa0/8 |
+| 12 | 3007 | Phone-IT-3007 (новый) | PC-IT-7 | SW1-IT Fa0/9 |
+| 13 | 3008 | Phone-IT-3008 (новый) | PC-IT-8 | SW1-IT Fa0/10 |
 
-Межкоммутаторные/магистральные порты: SW0 Fa0/1-2 ↔ SW1 Fa0/1-2 = Po1 (LACP active/active, trunk, native 99, allowed 10,20,30,40,99,100); R1 Fa0/0 ↔ SW0 Fa0/3 — trunk (подинтерфейсы .10/.20/.30/.40/.100).
+Межкоммутаторные/магистральные порты: SW0-Core Fa0/1-2 ↔ SW1-IT Fa0/1-2 = Po1 (LACP active/active, trunk, native 99, allowed 10,20,30,40,99,100); R1-Gateway Fa0/0 ↔ SW0-Core Fa0/3 — trunk (подинтерфейсы .10/.20/.30/.40/.100).
 
 ## 6. Конфиги (готовы к вставке в CLI PT: `enable` … `end`/`write memory`)
 
-- `configs/1_Router0_R1.txt` — подинтерфейсы (включая голосовой .100), DHCP-пулы BUH/SALES/IT/VOICE (option 150 в пуле VOICE), CME (`telephony-service`, 13 `ephone-dn` 1001–1004, 2001, 3001–3008) и привязка `ephone 1–13` по MAC телефонов.
-- `configs/2_Switch0_SW0.txt`, `configs/3_Switch1_SW1.txt` — VLAN (включая 100 VOICE), Rapid-PVST (SW0 root), LACP Po1, trunk, access-порты с portfast и `switchport voice vlan 100` на портах телефонов, неиспользуемые порты в shutdown/VLAN 99.
+- `configs/1_R1-Gateway.txt` — подинтерфейсы (включая голосовой .100), DHCP-пулы BUH/SALES/IT/VOICE (option 150 в пуле VOICE), CME (`telephony-service`, 13 `ephone-dn` 1001–1004, 2001, 3001–3008) и привязка `ephone 1–13` по MAC телефонов.
+- `configs/2_SW0-Core.txt`, `configs/3_SW1-IT.txt` — VLAN (включая 100 VOICE), Rapid-PVST (SW0-Core root), LACP Po1, trunk, access-порты с portfast и `switchport voice vlan 100` на портах телефонов, неиспользуемые порты в shutdown/VLAN 99.
 
-Порядок: 1) SW0, SW1; 2) R1; 3) в GUI: все 12 ПК (Desktop → IP Configuration → **DHCP**), принтеры B_Printer0 и Printer0 (Config → FastEthernet0 → **DHCP**), ноутбуки — профиль Wi-Fi уже верный, при необходимости Desktop → PC Wireless → Connect; серверы не трогать; 4) подождать 30–60 с (STP/LACP, регистрация телефонов).
+Порядок: 1) SW0-Core, SW1-IT; 2) R1-Gateway; 3) в GUI: все 12 ПК (Desktop → IP Configuration → **DHCP**), принтеры Printer-BUH и Printer-IT (Config → FastEthernet0 → **DHCP**), ноутбуки — профиль Wi-Fi уже верный, при необходимости Desktop → PC Wireless → Connect; серверы не трогать; 4) подождать 30–60 с (STP/LACP, регистрация телефонов).
 
 ## 7. Проверки и ожидаемые результаты
 
@@ -104,17 +106,17 @@ IP-телефоны (13 шт.): у каждого из 12 ПК свой Cisco 79
 |---|---|---|
 | 1 Топологии | Visio/draw.io + PT | схемы `diagrams/physical_plan_draft.png`, `diagrams/logical_topology_draft.png` (черновики) |
 | 2 Связность | ПК бухгалтерии: `ping 192.168.10.1`, `ping` соседний ПК; затем `ping` ПК IT (192.168.30.x), `ping 192.168.40.10` | 4/4 ответа (первый пакет может потеряться из-за ARP) |
-| 3 EtherChannel | SW0/SW1: `show etherchannel summary` | `1  Po1(SU)  LACP  Fa0/1(P)  Fa0/2(P)` |
-| | `show lacp neighbor` | видны Fa0/1 и Fa0/2 с соседним коммутатором (на SW0 — SW1 и наоборот) |
-| | `show interfaces trunk` | Po1 и Fa0/3 (на SW0) в trunk, native 99 |
-| 3 Отказоустойчивость | с ПК бухгалтерии `ping -t 192.168.30.10…` (адрес IT-ПК из ipconfig), затем отключить кабель Fa0/1 (или `shutdown` на SW0 Fa0/1) | 0–2 потерянных пакета и ping идёт дальше; `show etherchannel summary`: `Fa0/1(D) Fa0/2(P)`, `Po1(SU)` |
+| 3 EtherChannel | SW0-Core/SW1-IT: `show etherchannel summary` | `1  Po1(SU)  LACP  Fa0/1(P)  Fa0/2(P)` |
+| | `show lacp neighbor` | видны Fa0/1 и Fa0/2 с соседним коммутатором (на SW0-Core — SW1-IT и наоборот) |
+| | `show interfaces trunk` | Po1 и Fa0/3 (на SW0-Core) в trunk, native 99 |
+| 3 Отказоустойчивость | с ПК бухгалтерии `ping -t 192.168.30.10…` (адрес IT-ПК из ipconfig), затем отключить кабель Fa0/1 (или `shutdown` на SW0-Core Fa0/1) | 0–2 потерянных пакета и ping идёт дальше; `show etherchannel summary`: `Fa0/1(D) Fa0/2(P)`, `Po1(SU)` |
 | 4 DHCP | ПК из разных отделов `ipconfig` | адрес из своей подсети (первый обычно `.10`), маска `255.255.255.0`, шлюз `.1` |
-| | R1: `show ip dhcp binding` | ПК, принтеры, ноутбуки в 192.168.10/20/30.x; 13 телефонов в 192.168.100.x |
+| | R1-Gateway: `show ip dhcp binding` | ПК, принтеры, ноутбуки в 192.168.10/20/30.x; 13 телефонов в 192.168.100.x |
 | 5 Wi-Fi | ноутбук: `ping 192.168.20.1`, `ping 192.168.40.10` | ответы; `ipconfig` — 192.168.20.x |
-| 6 Телефония | GUI телефона (вкладка GUI/Config) | `Registered`, номер по таблице (1001–1004, 2001, 3001–3008), IP 192.168.100.x; R1: `show ephone registered` (13 шт.), `show ephone-dn summary` |
+| 6 Телефония | GUI телефона (вкладка GUI/Config) | `Registered`, номер по таблице (1001–1004, 2001, 3001–3008), IP 192.168.100.x; R1-Gateway: `show ephone registered` (13 шт.), `show ephone-dn summary` |
 | | звонок 1001→2001, 3001→1001, 1002→3005: снять трубку, набрать номер | состояния «набор» и «соединение установлено» (скриншот обоих) |
 
-Дополнительные полезные команды: `show vlan brief` (VLAN 10/20/30/40/99/100; порты по плану), `show interfaces fa0/8 switchport` (Voice VLAN: 100), `show ip interface brief` (R1: Fa0/0.10/.20/.30/.40/.100 up/up), `show spanning-tree summary`.
+Дополнительные полезные команды: `show vlan brief` (VLAN 10/20/30/40/99/100; порты по плану), `show interfaces fa0/8 switchport` (Voice VLAN: 100), `show ip interface brief` (R1-Gateway: Fa0/0.10/.20/.30/.40/.100 up/up), `show spanning-tree summary`.
 
 ## 8. Что не удалось проверить
 
