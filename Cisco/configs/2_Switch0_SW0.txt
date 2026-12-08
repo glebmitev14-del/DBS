@@ -1,0 +1,98 @@
+! ============================================================
+! Switch0 (Catalyst 2960-24TT) -> hostname SW0   (корневой мост STP)
+! Fa0/1-2  -> Switch1 Fa0/1-2  (EtherChannel Po1, LACP)
+! Fa0/3    -> Router0 Fa0/0    (trunk)
+! Fa0/4    -> точка доступа OP_PT_0 (VLAN 20)
+! Fa0/5    -> IP Phone1 (отдел продаж, VLAN 20)
+! Fa0/6-7  -> File_Server, Mail_server (VLAN 40)
+! Fa0/8-11 -> B_PC0..B_PC3 (VLAN 10); Fa0/12 -> B_Printer0 (VLAN 10)
+! Fa0/13   -> IP Phone0 (бухгалтерия, VLAN 10)
+! ============================================================
+enable
+configure terminal
+hostname SW0
+no ip domain-lookup
+!
+vlan 10
+ name BUH
+vlan 20
+ name SALES
+vlan 30
+ name IT
+vlan 40
+ name SERVERS
+vlan 99
+ name NATIVE
+exit
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 1,10,20,30,40,99 priority 4096
+!
+! ---- Динамическое агрегирование (LACP) между коммутаторами ----
+interface range FastEthernet0/1 - 2
+ description LACP to SW1 Fa0/1-2
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,99
+ channel-protocol lacp
+ channel-group 1 mode active
+ no shutdown
+exit
+interface Port-channel1
+ description Po1 to SW1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,99
+exit
+!
+! ---- Trunk к маршрутизатору ----
+interface FastEthernet0/3
+ description TRUNK to R1 Fa0/0
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,99
+exit
+!
+! ---- Порты доступа ----
+interface FastEthernet0/4
+ description AP OP_PT_0 (Wi-Fi sales)
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+exit
+interface FastEthernet0/5
+ description IP Phone1 (sales)
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+exit
+interface range FastEthernet0/6 - 7
+ description Servers
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+exit
+interface range FastEthernet0/8 - 13
+ description Buhgalteriya (PC, printer, phone)
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+exit
+!
+! ---- Неиспользуемые порты ----
+interface range FastEthernet0/14 - 24
+ switchport mode access
+ switchport access vlan 99
+ shutdown
+exit
+interface range GigabitEthernet0/1 - 2
+ switchport mode access
+ switchport access vlan 99
+ shutdown
+exit
+!
+line console 0
+ logging synchronous
+exit
+end
+write memory
