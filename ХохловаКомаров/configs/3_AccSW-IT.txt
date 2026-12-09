@@ -1,0 +1,205 @@
+! AccSW-IT (Catalyst 2960-24TT) — running-config = startup-config (вариант 2, УП.01)
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname AccSW-IT
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 1,11,21,31,41,150,999 priority 16384
+!
+interface Port-channel2
+ description PAgP bundle to CoreSW
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,21,31,41,150,999
+ switchport mode trunk
+!
+interface FastEthernet0/1
+ description IT-TEL301 ext.301 + IT-WS01
+ switchport access vlan 31
+ switchport mode access
+ switchport voice vlan 150
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ description IT-TEL302 ext.302 + IT-WS02
+ switchport access vlan 31
+ switchport mode access
+ switchport voice vlan 150
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/3
+ description IT-TEL303 ext.303 + IT-WS03
+ switchport access vlan 31
+ switchport mode access
+ switchport voice vlan 150
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/4
+ description IT-TEL304 ext.304 + IT-WS04
+ switchport access vlan 31
+ switchport mode access
+ switchport voice vlan 150
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/5
+ description IT-TEL305 ext.305 + IT-WS05
+ switchport access vlan 31
+ switchport mode access
+ switchport voice vlan 150
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/6
+ description IT-TEL306 ext.306 + IT-WS06
+ switchport access vlan 31
+ switchport mode access
+ switchport voice vlan 150
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/7
+ description IT-TEL307 ext.307 + IT-WS07
+ switchport access vlan 31
+ switchport mode access
+ switchport voice vlan 150
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/8
+ description IT-TEL308 ext.308 + IT-WS08
+ switchport access vlan 31
+ switchport mode access
+ switchport voice vlan 150
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/9
+ description IT-PRN printer
+ switchport access vlan 31
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/10
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/11
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/12
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/13
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/14
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/15
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/16
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/17
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/18
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/19
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/20
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/21
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/22
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/23
+ description PAgP member to CoreSW Fa0/23
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,21,31,41,150,999
+ switchport mode trunk
+ channel-group 2 mode auto
+!
+interface FastEthernet0/24
+ description PAgP member to CoreSW Fa0/24
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,21,31,41,150,999
+ switchport mode trunk
+ channel-group 2 mode auto
+!
+interface GigabitEthernet0/1
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/2
+ description UNUSED
+ switchport mode access
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+ logging synchronous
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end

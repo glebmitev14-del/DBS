@@ -1,0 +1,253 @@
+! GW-Office (Cisco 2811) — running-config = startup-config (вариант 2, УП.01)
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname GW-Office
+!
+!
+!
+!
+ip dhcp excluded-address 172.16.11.200 172.16.11.254
+ip dhcp excluded-address 172.16.21.200 172.16.21.254
+ip dhcp excluded-address 172.16.31.200 172.16.31.254
+ip dhcp excluded-address 172.16.150.200 172.16.150.254
+!
+ip dhcp pool POOL-FIN
+ network 172.16.11.0 255.255.255.0
+ default-router 172.16.11.254
+!
+ip dhcp pool POOL-SALES
+ network 172.16.21.0 255.255.255.0
+ default-router 172.16.21.254
+!
+ip dhcp pool POOL-IT
+ network 172.16.31.0 255.255.255.0
+ default-router 172.16.31.254
+!
+ip dhcp pool POOL-VOIP
+ network 172.16.150.0 255.255.255.0
+ default-router 172.16.150.254
+ option 150 ip 172.16.150.254
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+license udi pid CISCO2811/K9 sn FTX10172XF9-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ description not used
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface FastEthernet0/1
+ description UPLINK trunk to CoreSW Gi0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1.11
+ description GW FINANCE (buhgalteriya)
+ encapsulation dot1Q 11
+ ip address 172.16.11.254 255.255.255.0
+!
+interface FastEthernet0/1.21
+ description GW SALES-DEPT (prodazhi, Wi-Fi)
+ encapsulation dot1Q 21
+ ip address 172.16.21.254 255.255.255.0
+!
+interface FastEthernet0/1.31
+ description GW IT-DEPT
+ encapsulation dot1Q 31
+ ip address 172.16.31.254 255.255.255.0
+!
+interface FastEthernet0/1.41
+ description GW SERVER-FARM
+ encapsulation dot1Q 41
+ ip address 172.16.41.14 255.255.255.240
+!
+interface FastEthernet0/1.150
+ description GW VOIP (telefoniya)
+ encapsulation dot1Q 150
+ ip address 172.16.150.254 255.255.255.0
+!
+interface FastEthernet0/1.999
+ description NATIVE untagged
+ encapsulation dot1Q 999 native
+ no ip address
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+telephony-service
+ max-ephones 16
+ max-dn 16
+ ip source-address 172.16.150.254 port 2000
+ auto assign 1 to 13
+!
+ephone-dn 1
+ number 101
+!
+ephone-dn 2
+ number 102
+!
+ephone-dn 3
+ number 103
+!
+ephone-dn 4
+ number 104
+!
+ephone-dn 5
+ number 201
+!
+ephone-dn 6
+ number 301
+!
+ephone-dn 7
+ number 302
+!
+ephone-dn 8
+ number 303
+!
+ephone-dn 9
+ number 304
+!
+ephone-dn 10
+ number 305
+!
+ephone-dn 11
+ number 306
+!
+ephone-dn 12
+ number 307
+!
+ephone-dn 13
+ number 308
+!
+ephone 1
+ device-security-mode none
+ mac-address 0030.F2F9.C1A6
+ type 7960
+ button 1:1
+!
+ephone 2
+ device-security-mode none
+ mac-address 00E0.F99D.3B37
+ type 7960
+ button 1:2
+!
+ephone 3
+ device-security-mode none
+ mac-address 0002.166B.2910
+ type 7960
+ button 1:3
+!
+ephone 4
+ device-security-mode none
+ mac-address 000C.8500.ACEB
+ type 7960
+ button 1:4
+!
+ephone 5
+ device-security-mode none
+ mac-address 0005.5E1C.376C
+ type 7960
+ button 1:5
+!
+ephone 6
+ device-security-mode none
+ mac-address 0010.1164.81D6
+ type 7960
+ button 1:6
+!
+ephone 7
+ device-security-mode none
+ mac-address 0007.ECA8.BF44
+ type 7960
+ button 1:7
+!
+ephone 8
+ device-security-mode none
+ mac-address 000C.CF72.9D3E
+ type 7960
+ button 1:8
+!
+ephone 9
+ device-security-mode none
+ mac-address 0006.2A2D.53CC
+ type 7960
+ button 1:9
+!
+ephone 10
+ device-security-mode none
+ mac-address 00D0.971F.17DA
+ type 7960
+ button 1:10
+!
+ephone 11
+ device-security-mode none
+ mac-address 0001.967A.7121
+ type 7960
+ button 1:11
+!
+ephone 12
+ device-security-mode none
+ mac-address 0060.7089.CD02
+ type 7960
+ button 1:12
+!
+ephone 13
+ device-security-mode none
+ mac-address 000A.411D.33D5
+ type 7960
+ button 1:13
+!
+!
+line con 0
+ logging synchronous
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
